@@ -205,7 +205,7 @@ Para remover um valor, use `dotnet user-secrets remove "<chave>" --project <arqu
 Desenvolvido com 💻 por **Heitor Machado**
 
 - 📧 Email: machado.loureiro@gmail.com  
-- 💼 LinkedIn: [linkedin.com/in/heitor-machado](https://www.linkedin.com/in/heitor-machado-45725982/)  
+- 💼 LinkedIn: [linkedin.com/in/heitormachadoloureiro/](https://www.linkedin.com/in/heitormachadoloureiro/)  
 - 🐙 GitHub: [github.com/heitorml](https://github.com/heitorml)  
 
 Sinta-se à vontade para contribuir, abrir issues ou dar uma ⭐ no repositório!
