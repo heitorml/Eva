@@ -1,16 +1,18 @@
 <Solution>
-  <Folder Name="/Presentation/">
-    <Project Path="Presentation/Eva.WhatsApp/Eva.WhatsApp.csproj" />
-    <Project Path="Presentation/Eva.Worker/Eva.Worker.csproj" />
-  </Folder>
   <Folder Name="/Solution Items/">
     <File Path="azure-pipelines.yml" />
     <File Path="docker-compose.yml" />
   </Folder>
-  <Folder Name="/Tests/">
-    <Project Path="Eva.Tests/Eva.Tests.csproj" Id="a66dc4bc-646f-49b9-915a-4c054225af9b" />
+  <Folder Name="/src/">
+    <Project Path="src/Eva.Application/Eva.Application.csproj" />
+    <Project Path="src/Eva.Domain/Eva.Domain.csproj" />
+    <Project Path="src/Eva.Infrastructure/Eva.Infrastructure.csproj" />
   </Folder>
-  <Project Path="Eva.Application/Eva.Application.csproj" />
-  <Project Path="Eva.Domain/Eva.Domain.csproj" />
-  <Project Path="Eva.Infrastructure/Eva.Infrastructure.csproj" />
+  <Folder Name="/src/Presentation/">
+    <Project Path="src/Presentation/Eva.WhatsApp/Eva.WhatsApp.csproj" />
+    <Project Path="src/Presentation/Eva.Worker/Eva.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Eva.Tests/Eva.Tests.csproj" />
+  </Folder>
 </Solution>

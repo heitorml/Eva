@@ -16,9 +16,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Eva.Application\Eva.Application.csproj" />
-    <ProjectReference Include="..\Eva.Domain\Eva.Domain.csproj" />
-    <ProjectReference Include="..\Eva.Infrastructure\Eva.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Eva.Application\Eva.Application.csproj" />
+    <ProjectReference Include="..\..\src\Eva.Domain\Eva.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Eva.Infrastructure\Eva.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

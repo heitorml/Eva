@@ -60,14 +60,16 @@ Para esta solução foi escolhida a Clean Architecture que traz os benefícios
 
 ## 📁 Projetos
 
-| Projeto                       | Camada          | Descrição                                                        |
-|-------------------------------|-----------------|------------------------------------------------------------------|
-| `Eva.WhatsApp`                | Presentation    | API de pedidos para receber pedidos e enviar para o fornecedor   |
-| `Eva.Worker`                  | Presentation    | API para CRUD básico des revendas                                |
-| `Application.*`               | 2-Application   | Casos de uso, interfaces                                         |
-| `Domain.*`                    | 3-Domain        | Entidades, enums, regras puras                                   |
-| `Infrastructure.*`            | 4-Infrastructure| Repositórios, contextos, MongDb                                  |
-| `*.Tests`                     | Tests           | Testes unitários com xUnit e Moq                                 |
+| Projeto | Caminho | Camada | Descrição |
+|---|---|---|---|
+| `Eva.WhatsApp` | `src/Presentation/Eva.WhatsApp` | Presentation | API para integração com WhatsApp |
+| `Eva.Worker` | `src/Presentation/Eva.Worker` | Presentation | Processamento assíncrono de mensagens |
+| `Eva.Application` | `src/Eva.Application` | Application | Casos de uso, agentes e ferramentas |
+| `Eva.Domain` | `src/Eva.Domain` | Domain | Entidades e regras de domínio |
+| `Eva.Infrastructure` | `src/Eva.Infrastructure` | Infrastructure | Integrações e serviços externos |
+| `Eva.Tests` | `tests/Eva.Tests` | Tests | Testes unitários xUnit + Moq |
+
+A solução `Eva.slnx` permanece na raiz. Projetos da aplicação ficam em `src/` e projetos de teste em `tests/`.
 
 ---
 
@@ -145,19 +147,19 @@ Os projetos `Eva.WhatsApp` e `Eva.Worker` já possuem `UserSecretsId`. Os builde
 User Secrets são locais à máquina e separados por projeto. Configure em cada projeto que for executar (os comandos abaixo usam PowerShell e devem ser executados na raiz do repositório):
 
 ```powershell
-dotnet user-secrets set "AzureOpenAI:Endpoint" "https://<seu-recurso>.openai.azure.com/" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
-dotnet user-secrets set "AzureOpenAI:ApiKey" "<sua-chave>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
-dotnet user-secrets set "ConnectionStrings:ServiceBus" "<connection-string-do-service-bus>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
-dotnet user-secrets set "WhatsApp:AccessToken" "<token-de-acesso>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
-dotnet user-secrets set "WhatsApp:PhoneNumberId" "<id-do-numero>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "AzureOpenAI:Endpoint" "https://<seu-recurso>.openai.azure.com/" --project src\Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "AzureOpenAI:ApiKey" "<sua-chave>" --project src\Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "ConnectionStrings:ServiceBus" "<connection-string-do-service-bus>" --project src\Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "WhatsApp:AccessToken" "<token-de-acesso>" --project src\Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "WhatsApp:PhoneNumberId" "<id-do-numero>" --project src\Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
 ```
 
 Para executar o Worker, configure também seu armazenamento separado de User Secrets:
 
 ```powershell
-dotnet user-secrets set "AzureOpenAI:Endpoint" "https://<seu-recurso>.openai.azure.com/" --project Presentation\Eva.Worker\Eva.Worker.csproj
-dotnet user-secrets set "AzureOpenAI:ApiKey" "<sua-chave>" --project Presentation\Eva.Worker\Eva.Worker.csproj
-dotnet user-secrets set "ConnectionStrings:ServiceBus" "<connection-string-do-service-bus>" --project Presentation\Eva.Worker\Eva.Worker.csproj
+dotnet user-secrets set "AzureOpenAI:Endpoint" "https://<seu-recurso>.openai.azure.com/" --project src\Presentation\Eva.Worker\Eva.Worker.csproj
+dotnet user-secrets set "AzureOpenAI:ApiKey" "<sua-chave>" --project src\Presentation\Eva.Worker\Eva.Worker.csproj
+dotnet user-secrets set "ConnectionStrings:ServiceBus" "<connection-string-do-service-bus>" --project src\Presentation\Eva.Worker\Eva.Worker.csproj
 ```
 
 Adicione somente as integrações utilizadas pelo processo que será executado. As chaves de configuração aceitas pelos serviços são:
@@ -176,28 +178,25 @@ Adicione somente as integrações utilizadas pelo processo que será executado. 
 Exemplo de cadastro de uma credencial adicional (repita para o projeto que será executado):
 
 ```powershell
-dotnet user-secrets set "EligibilityService:User" "<usuario>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
-dotnet user-secrets set "EligibilityService:Password" "<senha>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "EligibilityService:User" "<usuario>" --project src\Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "EligibilityService:Password" "<senha>" --project src\Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
 ```
 
 Para listar configurações cadastradas, observe que o comando também exibe os valores secretos no terminal:
 
 ```powershell
-dotnet user-secrets list --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
-dotnet user-secrets list --project Presentation\Eva.Worker\Eva.Worker.csproj
+dotnet user-secrets list --project src\Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets list --project src\Presentation\Eva.Worker\Eva.Worker.csproj
 ```
 
-Execute localmente em `Development` para que o provedor de User Secrets seja carregado:
-
-```powershell
-$env:ASPNETCORE_ENVIRONMENT = "Development"
-dotnet run --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
-```
+Os perfis de execução em `Properties\launchSettings.json` definem o ambiente `Development` para a API e o Worker. No Visual Studio, selecione o projeto como perfil de inicialização. Pelo terminal, execute sem `--no-launch-profile` para que o `dotnet run` aplique o perfil e carregue User Secrets:
 
 ```powershell
-$env:DOTNET_ENVIRONMENT = "Development"
-dotnet run --project Presentation\Eva.Worker\Eva.Worker.csproj
+dotnet run --project src\Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet run --project src\Presentation\Eva.Worker\Eva.Worker.csproj
 ```
+
+Se iniciar o assembly diretamente ou usar `--no-launch-profile`, defina o ambiente manualmente antes de executar: `ASPNETCORE_ENVIRONMENT=Development` para a API e `DOTNET_ENVIRONMENT=Development` para o Worker.
 
 Para remover um valor, use `dotnet user-secrets remove "<chave>" --project <arquivo.csproj>`; para apagar todo o armazenamento local do projeto, use `dotnet user-secrets clear --project <arquivo.csproj>`. User Secrets não são criptografados e servem apenas para desenvolvimento local; em produção, use um cofre de segredos ou identidade gerenciada.
 
