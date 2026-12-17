@@ -7,6 +7,9 @@
     <File Path="azure-pipelines.yml" />
     <File Path="docker-compose.yml" />
   </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Eva.Tests/Eva.Tests.csproj" Id="a66dc4bc-646f-49b9-915a-4c054225af9b" />
+  </Folder>
   <Project Path="Eva.Application/Eva.Application.csproj" />
   <Project Path="Eva.Domain/Eva.Domain.csproj" />
   <Project Path="Eva.Infrastructure/Eva.Infrastructure.csproj" />

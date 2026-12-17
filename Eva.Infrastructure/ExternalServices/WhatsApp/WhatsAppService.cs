@@ -59,17 +59,18 @@ namespace Eva.Infrastructure.ExternalServices.WhatsApp
                 await response.EnsureSuccessStatusCodeAsync();
             }
 
-            try
+            var root = response.Content;
+            if (root.TryGetProperty("messages", out var messages) &&
+                messages.ValueKind == JsonValueKind.Array &&
+                messages.GetArrayLength() > 0 &&
+                messages[0].TryGetProperty("id", out var messageId) &&
+                messageId.ValueKind == JsonValueKind.String)
             {
-                var root = response.Content;
-                _logger?.LogWarning("WhatsApp response did not contain messages[0].id: {Response}", root.ToString());
-                return string.Empty;
+                return messageId.GetString() ?? string.Empty;
             }
-            catch (Exception ex)
-            {
-                _logger?.LogError(ex, "Failed to parse WhatsApp response");
-                throw;
-            }
+
+            _logger?.LogWarning("WhatsApp response did not contain messages[0].id: {Response}", root.ToString());
+            return string.Empty;
         }
 
     }

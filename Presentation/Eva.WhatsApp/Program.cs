@@ -1,5 +1,6 @@
 using Eva.Application;
 using Eva.WhatsApp.Configurations;
+using Eva.WhatsApp.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,8 @@ builder.Services.AddLogisticServiceBus(builder.Configuration);
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
 

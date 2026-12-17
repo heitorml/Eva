@@ -137,7 +137,69 @@ Certifique-se de que os seguintes softwares estejam instalados em sua máquina:
 - [Postman]
 
 ---
-  
+
+## 🔐 Configuração local de segredos (User Secrets)
+
+Os projetos `Eva.WhatsApp` e `Eva.Worker` já possuem `UserSecretsId`. Os builders padrão do .NET carregam esses valores automaticamente quando o ambiente é `Development`; não coloque chaves, tokens, senhas ou connection strings em `appsettings.json` nem no controle de versão.
+
+User Secrets são locais à máquina e separados por projeto. Configure em cada projeto que for executar (os comandos abaixo usam PowerShell e devem ser executados na raiz do repositório):
+
+```powershell
+dotnet user-secrets set "AzureOpenAI:Endpoint" "https://<seu-recurso>.openai.azure.com/" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "AzureOpenAI:ApiKey" "<sua-chave>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "ConnectionStrings:ServiceBus" "<connection-string-do-service-bus>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "WhatsApp:AccessToken" "<token-de-acesso>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "WhatsApp:PhoneNumberId" "<id-do-numero>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+```
+
+Para executar o Worker, configure também seu armazenamento separado de User Secrets:
+
+```powershell
+dotnet user-secrets set "AzureOpenAI:Endpoint" "https://<seu-recurso>.openai.azure.com/" --project Presentation\Eva.Worker\Eva.Worker.csproj
+dotnet user-secrets set "AzureOpenAI:ApiKey" "<sua-chave>" --project Presentation\Eva.Worker\Eva.Worker.csproj
+dotnet user-secrets set "ConnectionStrings:ServiceBus" "<connection-string-do-service-bus>" --project Presentation\Eva.Worker\Eva.Worker.csproj
+```
+
+Adicione somente as integrações utilizadas pelo processo que será executado. As chaves de configuração aceitas pelos serviços são:
+
+| Chave | Valores | Usada por |
+|---|---|---|
+| `EligibilityService:FullUrl` | URL | API e Worker |
+| `EligibilityService:User` / `EligibilityService:Password` | usuário e senha | API e Worker |
+| `AccreditationService:FullUrl` | URL | API e Worker |
+| `AccreditationService:User` / `AccreditationService:Password` | usuário e senha | API e Worker |
+| `SearchCardsService:FullUrl` | URL | API e Worker |
+| `BalanceAccountService:FullUrl` / `BalanceAccountService:Token` | URL e token | API e Worker |
+| `ReissueService:FullUrl` / `ReissueService:Token` | URL e token | API e Worker |
+| `ReemissaoService:FullUrl` / `ReemissaoService:Token` | URL e token | API e Worker |
+
+Exemplo de cadastro de uma credencial adicional (repita para o projeto que será executado):
+
+```powershell
+dotnet user-secrets set "EligibilityService:User" "<usuario>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets set "EligibilityService:Password" "<senha>" --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+```
+
+Para listar configurações cadastradas, observe que o comando também exibe os valores secretos no terminal:
+
+```powershell
+dotnet user-secrets list --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+dotnet user-secrets list --project Presentation\Eva.Worker\Eva.Worker.csproj
+```
+
+Execute localmente em `Development` para que o provedor de User Secrets seja carregado:
+
+```powershell
+$env:ASPNETCORE_ENVIRONMENT = "Development"
+dotnet run --project Presentation\Eva.WhatsApp\Eva.WhatsApp.csproj
+```
+
+```powershell
+$env:DOTNET_ENVIRONMENT = "Development"
+dotnet run --project Presentation\Eva.Worker\Eva.Worker.csproj
+```
+
+Para remover um valor, use `dotnet user-secrets remove "<chave>" --project <arquivo.csproj>`; para apagar todo o armazenamento local do projeto, use `dotnet user-secrets clear --project <arquivo.csproj>`. User Secrets não são criptografados e servem apenas para desenvolvimento local; em produção, use um cofre de segredos ou identidade gerenciada.
 
 ## 👨‍💻 Autor
 

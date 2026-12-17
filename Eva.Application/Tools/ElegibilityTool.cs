@@ -5,6 +5,13 @@ using System.ComponentModel;
 
 namespace Eva.Application.Tools
 {
+    /// <summary>
+    /// Ferramenta do agente responsável por consultar a elegibilidade de um documento.
+    /// </summary>
+    /// <remarks>
+    /// É um wrapper fino sobre <see cref="IEligibilityService"/>: registra o início e a
+    /// conclusão da consulta e devolve a resposta do serviço sem interpretar o status HTTP.
+    /// </remarks>
     public class ElegibilityTool
     {
         private readonly IEligibilityService _eligibilityService;
@@ -18,12 +25,36 @@ namespace Eva.Application.Tools
             _logger = logger;
         }
 
+        /// <summary>
+        /// Consulta a elegibilidade associada ao documento informado.
+        /// </summary>
+        /// <param name="request">Dados da consulta, incluindo o número do documento.</param>
+        /// <returns>
+        /// A <see cref="HttpResponseMessage"/> retornada pelo serviço de elegibilidade,
+        /// repassada sem interpretação do código de status.
+        /// </returns>
+        /// <remarks>
+        /// Exceções lançadas pelo serviço de elegibilidade são propagadas ao chamador,
+        /// pois esta ferramenta não faz tratamento de erros próprio.
+        /// </remarks>
         [Description("Faz a consulta de elegibilidade através do número do documento do cliente.")]
         public async Task<HttpResponseMessage> GetEligibilityAsync(EligibilityRequest request)
         {
-            _logger.LogInformation("Iniciando consulta de elegibilidade para o documento: {DocumentNumber}", request.DocumentNumber);
+            _logger.LogInformation(
+                "Iniciando consulta de elegibilidade para o documento: {DocumentNumber}",
+                request.DocumentNumber);
+
             var response = await _eligibilityService.GetEligibilityAsync(request);
-            _logger.LogInformation("Consulta de elegibilidade concluída para o documento: {DocumentNumber}", request.DocumentNumber);
+
+            if (response.Content is null || response.Content.Headers.ContentLength == 0)
+            {
+                response.Content = new StringContent(string.Empty);
+            }
+
+            _logger.LogInformation(
+                "Consulta de elegibilidade concluída para o documento: {DocumentNumber}",
+                request.DocumentNumber);
+
             return response;
         }
     }

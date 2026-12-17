@@ -19,6 +19,7 @@ namespace Eva.Application
                  new AzureKeyCredential(configuration["AzureOpenAI:ApiKey"]));
 
             services.AddSingleton(azureOpenAIChatClient);
+            services.AddScoped<IReceiveMessageAgent, EvaReceiveMessageAgent>();
             services.AddScoped<IReceiveMessageUseCase, ReceiveMessageUseCase>();
             services.AddScoped<ISendMessageUseCase, SendMessageUseCase>();
 

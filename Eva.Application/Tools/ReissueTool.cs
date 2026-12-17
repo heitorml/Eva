@@ -24,26 +24,18 @@ namespace Eva.Application.Tools
             string dataNascimento,
             string motivo)
         {
-            try
+            var solicitacao = new RequestReissue
             {
-                var solicitacao = new RequestReissue
-                {
-                    Cpf = cpf,
-                    Matricula = matricula,
-                    Nome = nome,
-                    DataNascimento = dataNascimento,
-                    Motivo = motivo
-                };
-                _logger.LogInformation("Iniciando solicitação de reemissão de cartão para CPF: {Cpf}", cpf);
-                var resposta = await _reemissaoService.Request(solicitacao);
-                _logger.LogInformation("Solicitação de reemissão de cartão concluída para CPF: {Cpf}", cpf);
-                return resposta;
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Erro ao solicitar reemissão de cartão para CPF: {Cpf}", cpf);
-                throw;
-            }
+                Cpf = cpf,
+                Matricula = matricula,
+                Nome = nome,
+                DataNascimento = dataNascimento,
+                Motivo = motivo
+            };
+            _logger.LogInformation("Iniciando solicitação de reemissão de cartão para CPF: {Cpf}", cpf);
+            var resposta = await _reemissaoService.Request(solicitacao);
+            _logger.LogInformation("Solicitação de reemissão de cartão concluída para CPF: {Cpf}", cpf);
+            return resposta;
         }
     }
 }
