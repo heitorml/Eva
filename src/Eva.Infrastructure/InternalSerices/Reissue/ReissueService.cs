@@ -6,12 +6,21 @@ using System.Text.Json;
 
 namespace Eva.Infrastructure.InternalSerices.Reissue
 {
+    /// <summary>
+    /// Integra com os endpoints externos de solicitação e confirmação de reemissão.
+    /// </summary>
     public class ReissueService : IReissueService
     {
         private readonly IHttpService _httpService;
         private readonly IConfiguration _configuration;
         private readonly ILogger<ReissueService> _logger;
 
+        /// <summary>
+        /// Inicializa o serviço de reemissão com cliente HTTP, configuração e logging.
+        /// </summary>
+        /// <param name="httpService">Cliente HTTP da aplicação.</param>
+        /// <param name="configuration">Configuração dos endpoints e tokens.</param>
+        /// <param name="logger">Logger do serviço.</param>
         public ReissueService(
             IHttpService httpService,
             IConfiguration configuration,
@@ -22,6 +31,11 @@ namespace Eva.Infrastructure.InternalSerices.Reissue
             _logger = logger;
         }
 
+        /// <summary>
+        /// Envia uma requisição POST para confirmar a solicitação identificada.
+        /// </summary>
+        /// <param name="id">Identificador da solicitação de reemissão.</param>
+        /// <returns>Conteúdo retornado pelo endpoint.</returns>
         public async Task<string> Confirm(string id)
         {
             var URL_API = _configuration["ReissueService:FullUrl"] ?? "";
@@ -37,6 +51,11 @@ namespace Eva.Infrastructure.InternalSerices.Reissue
             return await _httpService.PostAsync<string>(URL_API, null, headers);
         }
 
+        /// <summary>
+        /// Consulta o endpoint de reemissão e extrai o último segmento da URL do primeiro link.
+        /// </summary>
+        /// <param name="solicitacao">Dados usados para solicitar a reemissão.</param>
+        /// <returns>Último segmento da URL presente no primeiro link retornado.</returns>
         public async Task<string> Request(RequestReissue solicitacao)
         {
             var URL_API = _configuration["ReemissaoService:FullUrl"] ?? "";

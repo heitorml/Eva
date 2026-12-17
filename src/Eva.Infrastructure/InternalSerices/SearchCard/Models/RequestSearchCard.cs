@@ -1,5 +1,8 @@
 ﻿namespace Eva.Infrastructure.InternalSerices.SearchCard.Models
 {
+    /// <summary>
+    /// Contém os critérios enviados para pesquisar dados de cartão.
+    /// </summary>
     public class RequestSearchCard
     {
         public string cpf { get; set; }

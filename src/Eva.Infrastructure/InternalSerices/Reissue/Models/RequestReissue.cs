@@ -1,5 +1,8 @@
 ﻿namespace Eva.Infrastructure.InternalSerices.Reissue.Models
 {
+    /// <summary>
+    /// Contém os dados enviados para solicitar a reemissão de um cartão.
+    /// </summary>
     public class RequestReissue
     {
         public string? Cpf { get; set; }

@@ -7,12 +7,21 @@ using System.Text.Json;
 
 namespace Eva.Infrastructure.InternalSerices.Eligibility
 {
+    /// <summary>
+    /// Envia consultas ao serviço externo de elegibilidade.
+    /// </summary>
     public class EligibilityService : IEligibilityService
     {
         private readonly IHttpService _httpService;
         private readonly IConfiguration _configuration;
         private readonly ILogger<EligibilityService> _logger;
 
+        /// <summary>
+        /// Inicializa o serviço com cliente HTTP, configuração e logging.
+        /// </summary>
+        /// <param name="httpService">Cliente HTTP da aplicação.</param>
+        /// <param name="configuration">Configuração do endpoint e das credenciais.</param>
+        /// <param name="logger">Logger do serviço.</param>
         public EligibilityService(
             IHttpService httpService,
             IConfiguration configuration,
@@ -22,6 +31,12 @@ namespace Eva.Infrastructure.InternalSerices.Eligibility
             _configuration = configuration;
             _logger = logger;
         }
+
+        /// <summary>
+        /// Serializa a consulta e a envia ao endpoint com autenticação Basic.
+        /// </summary>
+        /// <param name="request">Dados usados para consultar a elegibilidade.</param>
+        /// <returns>Resposta HTTP recebida do serviço.</returns>
         public async Task<HttpResponseMessage> GetEligibilityAsync(EligibilityRequest request)
         {
             var URL_API = _configuration["EligibilityService:FullUrl"];

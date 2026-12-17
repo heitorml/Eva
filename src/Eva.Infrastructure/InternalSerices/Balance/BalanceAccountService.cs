@@ -6,11 +6,21 @@ using System.Text.Json;
 
 namespace Eva.Infrastructure.InternalSerices.Balance
 {
+    /// <summary>
+    /// Consulta saldo no serviço externo configurado.
+    /// </summary>
     public class BalanceAccountService : IBalanceAccountService
     {
         private readonly IHttpService _httpService;
         private readonly IConfiguration _configuration;
         private readonly ILogger<BalanceAccountService> _logger;
+
+        /// <summary>
+        /// Inicializa o serviço de saldo com cliente HTTP, configuração e logging.
+        /// </summary>
+        /// <param name="httpService">Cliente HTTP da aplicação.</param>
+        /// <param name="configuration">Configuração do endpoint e token de acesso.</param>
+        /// <param name="logger">Logger do serviço.</param>
         public BalanceAccountService(
             IHttpService httpService,
             IConfiguration configuration,
@@ -21,6 +31,11 @@ namespace Eva.Infrastructure.InternalSerices.Balance
             _logger = logger;
         }
 
+        /// <summary>
+        /// Envia o número do cartão e o token configurado ao endpoint de saldo.
+        /// </summary>
+        /// <param name="cardNumber">Número do cartão a consultar.</param>
+        /// <returns>Saldo retornado pelo serviço externo.</returns>
         public async Task<ResponseBalance> GetSaldo(string cardNumber)
         {
             string URL_API = _configuration["BalanceAccountService:FullUrl"] ?? "";

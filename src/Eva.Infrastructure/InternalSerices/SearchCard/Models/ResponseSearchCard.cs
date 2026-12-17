@@ -1,5 +1,8 @@
 ﻿namespace Eva.Infrastructure.InternalSerices.SearchCard.Models
 {
+    /// <summary>
+    /// Representa os dados de cartão, contrato e portador retornados pela pesquisa.
+    /// </summary>
     public class ResponseSearchCard
     {
         public string numeroCnpj { get; set; }

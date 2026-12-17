@@ -17,6 +17,11 @@ namespace Eva.Application.Tools
         private readonly IEligibilityService _eligibilityService;
         private readonly ILogger<ElegibilityTool> _logger;
 
+        /// <summary>
+        /// Inicializa a ferramenta com o serviço de elegibilidade e o logger.
+        /// </summary>
+        /// <param name="eligibilityService">Serviço que consulta a elegibilidade.</param>
+        /// <param name="logger">Logger usado para registrar a consulta.</param>
         public ElegibilityTool(
             IEligibilityService eligibilityService,
             ILogger<ElegibilityTool> logger)

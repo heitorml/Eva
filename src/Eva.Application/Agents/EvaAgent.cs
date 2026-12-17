@@ -15,8 +15,18 @@ using System.Net;
 
 namespace Eva.Application.Agents
 {
+    /// <summary>
+    /// Cria o agente conversacional de atendimento da Eva e registra as ferramentas disponíveis.
+    /// </summary>
     public static class EvaAgent
     {
+        /// <summary>
+        /// Constrói um agente conectado ao Azure OpenAI com as ferramentas de atendimento e consulta.
+        /// </summary>
+        /// <param name="azureClientAI">Cliente usado para acessar o modelo de chat.</param>
+        /// <param name="serviceScopeFactory">Fábrica de escopos de serviços usada pelas dependências registradas.</param>
+        /// <param name="configuration">Configuração necessária para criar os serviços do agente.</param>
+        /// <returns>Agente conversacional configurado com as ferramentas de negócio.</returns>
         public static ChatClientAgent AddAgentEva(
             AzureOpenAIClient azureClientAI,
             IServiceScopeFactory serviceScopeFactory,

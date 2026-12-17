@@ -7,8 +7,18 @@ using OpenAI.Chat;
 
 namespace Eva.Application.Agents
 {
+    /// <summary>
+    /// Cria o agente responsável por interpretar mensagens recebidas pelo WhatsApp.
+    /// </summary>
     public static class WhatsAppAgent
     {
+        /// <summary>
+        /// Constrói um agente que identifica a intenção e os dados relevantes de uma mensagem.
+        /// </summary>
+        /// <param name="azureClientAI">Cliente usado para acessar o modelo de chat.</param>
+        /// <param name="serviceScopeFactory">Fábrica de escopos de serviços disponível ao agente.</param>
+        /// <param name="configuration">Configuração da aplicação.</param>
+        /// <returns>Agente configurado com instruções para interpretar mensagens do WhatsApp.</returns>
         public static ChatClientAgent AddWhatsAppAgent(
           AzureOpenAIClient azureClientAI,
           IServiceScopeFactory serviceScopeFactory,

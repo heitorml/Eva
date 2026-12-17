@@ -5,6 +5,9 @@ using System.Text.Json;
 
 namespace Eva.Infrastructure.ExternalServices.WhatsApp
 {
+    /// <summary>
+    /// Envia mensagens de texto ao WhatsApp e extrai o identificador da resposta do provedor.
+    /// </summary>
     public class WhatsAppService : IWhatsAppService
     {
 
@@ -13,6 +16,12 @@ namespace Eva.Infrastructure.ExternalServices.WhatsApp
         private readonly string _phoneNumberId;
         private readonly ILogger<WhatsAppService>? _logger;
 
+        /// <summary>
+        /// Inicializa o serviço com o cliente Refit e as credenciais do WhatsApp.
+        /// </summary>
+        /// <param name="refitClient">Cliente HTTP para a API do WhatsApp.</param>
+        /// <param name="configuration">Configuração contendo token e identificador do telefone.</param>
+        /// <param name="logger">Logger opcional do serviço.</param>
         public WhatsAppService(
             IWhatsAppApi refitClient,
             IConfiguration configuration,

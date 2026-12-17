@@ -4,17 +4,34 @@ using System.Text;
 
 namespace Eva.Infrastructure.InternalSerices.HTTP
 {
+    /// <summary>
+    /// Implementa operações HTTP com serialização JSON e suporte a cabeçalhos e query string.
+    /// </summary>
     public class HttpService : IHttpService
     {
         private readonly HttpClient _httpClient;
         private readonly CookieContainer _cookieContainer;
 
+        /// <summary>
+        /// Inicializa o serviço HTTP com o cliente e a fábrica de handlers.
+        /// </summary>
+        /// <param name="httpService">Cliente HTTP usado para enviar requisições.</param>
+        /// <param name="handlerFactory">Fábrica usada para obter o handler HTTP.</param>
         public HttpService(HttpClient httpService, IHttpMessageHandlerFactory handlerFactory)
         {
             _httpClient = httpService;
             var handler = handlerFactory.CreateHandler() as HttpClientHandler;
             _cookieContainer = handler?.CookieContainer ?? new CookieContainer();
         }
+
+        /// <summary>
+        /// Envia uma requisição GET e desserializa o corpo JSON após validar o status HTTP.
+        /// </summary>
+        /// <typeparam name="T">Tipo do objeto esperado na resposta.</typeparam>
+        /// <param name="baseUrl">Endereço base da requisição.</param>
+        /// <param name="queryParams">Parâmetros opcionais da query string.</param>
+        /// <param name="headers">Cabeçalhos opcionais da requisição.</param>
+        /// <returns>Conteúdo desserializado, ou <see langword="null"/>.</returns>
         public async Task<T?> GetAsync<T>(string baseUrl, Dictionary<string, string?>? queryParams = null, Dictionary<string, string>? headers = null)
         {
             // Construir a URL com os parâmetros opcionais
@@ -35,6 +52,15 @@ namespace Eva.Infrastructure.InternalSerices.HTTP
         }
 
 
+        /// <summary>
+        /// Envia uma requisição POST e desserializa o corpo JSON após validar o status HTTP.
+        /// </summary>
+        /// <typeparam name="T">Tipo do objeto esperado na resposta.</typeparam>
+        /// <param name="url">Endereço da requisição.</param>
+        /// <param name="data">Conteúdo enviado no corpo da requisição.</param>
+        /// <param name="headers">Cabeçalhos opcionais da requisição.</param>
+        /// <param name="queryParams">Parâmetros opcionais da query string.</param>
+        /// <returns>Conteúdo desserializado, ou <see langword="null"/>.</returns>
         public async Task<T?> PostAsync<T>(string url, string data, Dictionary<string, string>? headers = null, Dictionary<string, string?>? queryParams = null)
         {
             var query = queryParams is not null
@@ -57,6 +83,14 @@ namespace Eva.Infrastructure.InternalSerices.HTTP
             return await response.Content.ReadFromJsonAsync<T>();
         }
 
+        /// <summary>
+        /// Envia uma requisição POST e devolve a resposta sem validar seu status HTTP.
+        /// </summary>
+        /// <param name="url">Endereço da requisição.</param>
+        /// <param name="data">Conteúdo enviado no corpo da requisição.</param>
+        /// <param name="headers">Cabeçalhos opcionais da requisição.</param>
+        /// <param name="queryParams">Parâmetros opcionais da query string.</param>
+        /// <returns>Resposta HTTP recebida.</returns>
         public async Task<HttpResponseMessage?> PostAsync(string url, string data, Dictionary<string, string>? headers = null, Dictionary<string, string?>? queryParams = null)
         {
             var query = queryParams is not null
